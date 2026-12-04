@@ -1,0 +1,7 @@
+.DS_Store
+build/
+dist/
+xcuserdata/
+*.xcuserstate
+ClamperApp/.claude/settings.local.json
+default.profraw

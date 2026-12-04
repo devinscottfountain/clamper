@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Everything else in the app's Info.plist is generated from the target's build settings. -->
+	<!-- Sparkle: updates are listed in appcast.xml on the repo's main branch and signed with the
+	     key in the login Keychain (account "clamper"). SUPublicEDKey is that key's public half. -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/devinscottfountain/clamper/main/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>QdRlaU34qjr7q+KtOV3Cv1ivX8Vf5MqG/a9ik3Vdgog=</string>
+</dict>
+</plist>
