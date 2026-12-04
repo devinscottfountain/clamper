@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Clamper</title>
+    <link>https://github.com/devinscottfountain/clamper</link>
+    <description>Updates for Clamper</description>
+    <language>en</language>
+<!-- items -->
+    <item>
+      <title>Version 1.2</title>
+      <pubDate>Fri, 04 Dec 2026 19:23:28 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/devinscottfountain/clamper/releases/tag/v1.2</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<ul><li><b>Breakpoint presets.</b> Click the chevron beside Min Viewport or Max Viewport to pick a common width: Webflow, Framer or general browser breakpoints.</li><li><b>Updates from inside Clamper.</b> Clamper now checks for new versions about once a day and installs them in one click. Right-click the menu bar icon for <b>Check for Updates…</b>, or to turn automatic checks off.</li><li><b>Clearer errors.</b> If the min and max viewport are the same, Clamper says so instead of showing a broken formula.</li><li>Built for the latest macOS.</li></ul>
+      ]]></description>
+      <enclosure url="https://github.com/devinscottfountain/clamper/releases/download/v1.2/Clamper-1.2.dmg" type="application/octet-stream" sparkle:edSignature="dniXOji8C1SZ4e2W5/W3ZxckcujWg6jbi56EExu7M9eiuddsh7IE034oUz9bi6IGNWXQsmtTAgtFWQaw2xVFAg==" length="7371992" />
+    </item>
+  </channel>
+</rss>
