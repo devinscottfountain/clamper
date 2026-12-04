@@ -7,6 +7,18 @@
     <language>en</language>
 <!-- items -->
     <item>
+      <title>Version 1.2.1</title>
+      <pubDate>Fri, 04 Dec 2026 21:41:13 GMT</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/devinscottfountain/clamper/releases/tag/v1.2.1</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<ul><li><b>Left and right clicks do different things again.</b> Click the menu bar icon to open the calculator. Right-click or Control-click it for the menu. Before this fix, some Macs opened the menu on every click.</li></ul>
+      ]]></description>
+      <enclosure url="https://github.com/devinscottfountain/clamper/releases/download/v1.2.1/Clamper-1.2.1.dmg" type="application/octet-stream" sparkle:edSignature="CKUZCcJlKrdNjJgmrhB9UGq9UOHZzWTT1r/UdRhEzqo2+221oljPHxBKLyLDuzr/YSF/+Xn8rb0w8+oyWGinDg==" length="7370228" />
+    </item>
+    <item>
       <title>Version 1.2</title>
       <pubDate>Fri, 04 Dec 2026 19:23:28 GMT</pubDate>
       <sparkle:version>3</sparkle:version>
