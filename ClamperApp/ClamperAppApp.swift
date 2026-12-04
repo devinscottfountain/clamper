@@ -138,6 +138,9 @@ struct AboutView: View {
 class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     var statusItem: NSStatusItem?
     var popover: NSPopover?
+    /// Shown on right-click / control-click only. Never assigned to `statusItem.menu`,
+    /// because a status item with a menu opens it on every click, left or right.
+    private var contextMenu: NSMenu?
     private let appState = AppState()
     private var updater: AppUpdater?
     var aboutWindow: NSWindow?
@@ -162,8 +165,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 image.isTemplate = true // This allows the icon to adapt to light/dark mode
                 button.image = image
             }
-            button.action = nil // Remove the action
-            button.target = nil
+            // One action for both buttons; statusItemClicked decides popover vs. menu
+            button.target = self
+            button.action = #selector(statusItemClicked(_:))
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
 
         popover = NSPopover()
@@ -173,9 +178,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
         // Set up the context menu
         setupContextMenu()
-
-        // Set up event monitor
-        setupEventMonitor()
     }
 
     func setupContextMenu() {
@@ -210,29 +212,33 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let quitItem = NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quitItem)
 
-        statusItem?.menu = menu
+        contextMenu = menu
 
         // Update menu item states
         updateMenuItemStates()
     }
 
-    func setupEventMonitor() {
-        NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { event in
-            if let statusItem = self.statusItem,
-               let button = statusItem.button,
-               event.window == button.window {
-                let point = button.convert(event.locationInWindow, from: nil)
-                if button.bounds.contains(point) {
-                    if event.type == .rightMouseDown {
-                        statusItem.menu?.popUp(positioning: nil, at: NSPoint(x: 0, y: button.frame.height), in: button)
-                    } else if event.type == .leftMouseDown {
-                        self.togglePopover(button)
-                    }
-                    return nil
-                }
-            }
-            return event
+    /// Left-click toggles the calculator; right-click or control-click opens the menu.
+    @objc func statusItemClicked(_ sender: NSStatusBarButton) {
+        let event = NSApp.currentEvent
+        let wantsMenu = event?.type == .rightMouseUp
+            || event?.modifierFlags.contains(.control) == true
+        if wantsMenu {
+            showContextMenu()
+        } else {
+            togglePopover(sender)
         }
+    }
+
+    private func showContextMenu() {
+        guard let statusItem, let button = statusItem.button, let contextMenu else { return }
+        popover?.performClose(nil)
+        updateMenuItemStates()
+        // Attach the menu just for this click so it drops down in the standard
+        // menu bar position, then detach it so left-clicks go back to the popover.
+        statusItem.menu = contextMenu
+        button.performClick(nil)
+        statusItem.menu = nil
     }
 
     func togglePopover(_ sender: NSStatusBarButton) {
@@ -315,7 +321,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     func updateMenuItemStates() {
-        if let menu = statusItem?.menu {
+        if let menu = contextMenu {
             if let startAtLoginItem = menu.item(withTitle: "Start at Login") {
                 startAtLoginItem.state = appState.startAtLogin ? .on : .off
             }
